@@ -1,0 +1,3 @@
+```c++
+cout<<"hello world";
+```
