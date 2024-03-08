@@ -49,5 +49,6 @@ void CTestStrDlg::OnButton5()
 	
 }
 ```
+![image](https://github.com/yamaumima/hello.github.io/assets/126151105/9011f80d-30af-463a-9203-a5f6b5169f27)
 
 ![image](https://github.com/yamaumima/hello.github.io/assets/126151105/22790d0c-7962-4610-b045-36d5fdaee514)
