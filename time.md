@@ -73,4 +73,39 @@ public:
 };
 
 #endif // !defined(AFX_MYTIME_H__A7F50C7B_E6B7_4ED5_BB03_E00EB9935406__INCLUDED_)
-```cpp
+```
+```cppvoid CTmDlg::OnButton1() 
+{
+	CTime t = CTime::GetCurrentTime();
+	int nYear = t.GetYear();
+	int nMonth = t.GetMonth();
+	int nDay = t.GetDay();
+	int nHour = t.GetHour();
+	int nMin = t.GetMinute();
+	int nSec = t.GetSecond();
+	int nWeek = t.GetDayOfWeek();//周三
+	CString str;
+	str.Format("当前时间是：%d年%02d月%02d日 %02d:%02d:%02d",
+		nYear,nMonth,nDay,nHour,nMin,nSec);
+	//AfxMessageBox(str);
+	SetWindowText(str);//SetTimer
+}
+
+void CTmDlg::OnButton2() 
+{
+	time_t tt = time(NULL);
+	tm * pTime = localtime(&tt);
+	int nYear = pTime ->tm_year+1900;
+	int nMonth = pTime ->tm_mon+1;
+	int nDay = pTime ->tm_mday;
+	int nHour = pTime ->tm_hour;
+	int nMin = pTime ->tm_min;
+	int nSec = pTime ->tm_sec;
+	CString str;
+	str.Format("当前时间是：%d年%02d月%02d日 %02d:%02d:%02d",
+		nYear,nMonth,nDay,nHour,nMin,nSec);
+	//AfxMessageBox(str);
+	SetWindowText(str);//SetTimer
+
+}
+```
