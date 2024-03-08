@@ -1,4 +1,4 @@
-```
+```cpp
 // TestWnDlg.cpp : implementation file
 //
 
@@ -381,6 +381,4 @@ END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
 // CMyList message handlers
-[2024-03-01 17-06-47.webm](https://github.com/yamaumima/hello.github.io/assets/126151105/5d0ea5f9-ac9d-4f2c-a071-76c771005e0a)
-
 ```
