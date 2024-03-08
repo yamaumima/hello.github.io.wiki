@@ -1,5 +1,5 @@
 
-
+```cpp
 #include "stdafx.h"
 #include "resource.h"
 #include <stdio.h>
@@ -123,3 +123,4 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 }
 
 
+```
