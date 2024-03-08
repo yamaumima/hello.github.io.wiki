@@ -1,4 +1,4 @@
-
+```cpp
 BOOL CFtDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
@@ -199,4 +199,4 @@ void CFtDlg::SetColors(CDC *pDC)
 	pDC ->SetBkColor(clBack);
 	pDC ->SetTextColor(clText);
 }//	
-
+```
