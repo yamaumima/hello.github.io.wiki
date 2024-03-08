@@ -1,3 +1,3 @@
 ```c++
-cout<<"hello world";
+cout<<"hello world";kill xijinping
 ```
