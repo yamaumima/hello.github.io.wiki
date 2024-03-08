@@ -73,3 +73,4 @@ void CMainDlg::OnPaint()
 	dc.Ellipse(10,10,200,150);
 }
 ```
+![image](https://github.com/yamaumima/hello.github.io/assets/126151105/4c8b62d1-6b89-44ec-91a4-b7e6fe630f5f)
