@@ -1,3 +1,0 @@
-```c++
-cout<<"hello world";
-```
