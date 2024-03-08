@@ -74,3 +74,25 @@ void CMainDlg::OnPaint()
 }
 ```
 ![image](https://github.com/yamaumima/hello.github.io/assets/126151105/4c8b62d1-6b89-44ec-91a4-b7e6fe630f5f)
+![image](https://github.com/yamaumima/hello.github.io/assets/126151105/6d1685ad-da98-4aab-81be-9ea01437e2c7)
+MK_CONTROL   Set if the CTRL key is down.
+
+* MK_LBUTTON   Set if the left mouse button is down.
+
+* MK_MBUTTON   Set if the middle mouse button is down.
+
+* MK_RBUTTON   Set if the right mouse button is down.
+
+* MK_SHIFT   Set if the SHIFT key is down.
+————————————————
+# point
+Specifies the x- and y-coordinate of the cursor. 
+These coordinates are always relative to the upper-left corner of the window.
+————————————————
+
+                            
+                        
+原文链接：https://blog.csdn.net/u012881904/article/details/48420019
+                            
+                        
+原文链接：https://blog.csdn.net/u012881904/article/details/48420019
