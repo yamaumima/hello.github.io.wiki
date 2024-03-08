@@ -74,7 +74,8 @@ public:
 
 #endif // !defined(AFX_MYTIME_H__A7F50C7B_E6B7_4ED5_BB03_E00EB9935406__INCLUDED_)
 ```
-```cppvoid CTmDlg::OnButton1() 
+```cpp
+void CTmDlg::OnButton1() 
 {
 	CTime t = CTime::GetCurrentTime();
 	int nYear = t.GetYear();
