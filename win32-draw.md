@@ -122,5 +122,85 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 	return 0;
 }
 
+#include "stdafx.h"
+#include <stdio.h>
 
+BOOL CALLBACK DialogProc(
+  HWND hwndDlg,  // handle to dialog box
+  UINT uMsg,     // message
+  WPARAM wParam, // first message parameter
+  LPARAM lParam  // second message parameter
+)
+{
+	switch(uMsg)
+	{
+	case WM_COMMAND:
+		switch(LOWORD(wParam))
+		{
+		case IDCANCEL:
+			EndDialog(hwndDlg,IDCANCEL);
+			return TRUE;
+		}
+		return TRUE;
+	case WM_NCPAINT:
+		{
+		HDC hDC = GetWindowDC(hwndDlg);
+		RECT rect;
+		GetWindowRect(hwndDlg,&rect);
+		Rectangle(hDC,0,0,rect.right-rect.left,rect.bottom -rect.top);
+		char str[200];
+		sprintf(str,"非客户区绘图：(%d,%d,%d,%d)",
+			rect.left,rect.top,rect.right,rect.bottom);
+		TextOut(hDC,5,5,str,strlen(str));
+		ReleaseDC(hwndDlg,hDC);
+		}
+		return TRUE;
+	case WM_PAINT:
+		{//标准绘图
+		PAINTSTRUCT ps;
+		HDC hDC = BeginPaint(hwndDlg,&ps);
+	//	Ellipse(hDC,0,0,300,200);
+		Rectangle(hDC,0,0,40,40);
+		Rectangle(hDC,80,80,120,120);
+		MoveToEx(hDC,20,20,NULL);
+		LineTo(hDC,100,100);
+		EndPaint(hwndDlg,&ps);
+		return TRUE;
+		}
+	case WM_LBUTTONDOWN:
+		{//临时客户区绘图
+		int x = LOWORD(lParam);
+		int y = HIWORD(lParam);
+		HDC hDC = GetDC(hwndDlg);
+		Ellipse(hDC,x-15,y-15,x+15,y+15);
+		ReleaseDC(hwndDlg,hDC);
+		}
+		return TRUE;
+	case WM_MOUSEMOVE:
+		{
+		int x = LOWORD(lParam);
+		int y = HIWORD(lParam);
+		HDC hDC = GetDC(hwndDlg);
+		Ellipse(hDC,x-2,y-2,x+2,y+2);
+		ReleaseDC(hwndDlg,hDC);
+
+		}
+		return TRUE;
+	case WM_MOVE:
+		{
+			SendMessage(hwndDlg,WM_NCPAINT,0,0);
+			InvalidateRect(hwndDlg,NULL,TRUE);
+		}
+	}
+	return FALSE;
+}
+
+int APIENTRY WinMain(HINSTANCE hInstance,
+                     HINSTANCE hPrevInstance,
+                     LPSTR     lpCmdLine,
+                     int       nCmdShow)
+{
+	DialogBox(hInstance,(LPCTSTR)IDD_TEST_DLG,NULL,DialogProc);
+	return 0;
+}
 ```
