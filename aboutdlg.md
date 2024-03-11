@@ -1,3 +1,4 @@
+```cpp
 // AboutDlg.cpp : implementation file
 //
 
@@ -101,3 +102,4 @@ void CAboutDlg::OnCancel()
 //	EndDialog(IDCANCEL);
 
 }
+```
