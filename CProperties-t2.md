@@ -15,6 +15,126 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CPage1 dialog
 
+// UsDlg.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Us.h"
+#include "UsDlg.h"
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#undef THIS_FILE
+static char THIS_FILE[] = __FILE__;
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+// CUsDlg dialog
+
+CUsDlg::CUsDlg(CWnd* pParent /*=NULL*/)
+	: CDialog(CUsDlg::IDD, pParent)
+{
+	//{{AFX_DATA_INIT(CUsDlg)
+		// NOTE: the ClassWizard will add member initialization here
+	//}}AFX_DATA_INIT
+	// Note that LoadIcon does not require a subsequent DestroyIcon in Win32
+	m_hIcon = AfxGetApp()->LoadIcon(IDR_MAINFRAME);
+	m_nSel = 0;
+}
+
+void CUsDlg::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
+	//{{AFX_DATA_MAP(CUsDlg)
+		// NOTE: the ClassWizard will add DDX and DDV calls here
+	//}}AFX_DATA_MAP
+}
+
+BEGIN_MESSAGE_MAP(CUsDlg, CDialog)
+	//{{AFX_MSG_MAP(CUsDlg)
+	ON_WM_PAINT()
+	ON_WM_QUERYDRAGICON()
+	ON_BN_CLICKED(IDC_FINISH, OnFinish)
+	ON_BN_CLICKED(IDC_BACK, OnBack)
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+/////////////////////////////////////////////////////////////////////////////
+// CUsDlg message handlers
+
+BOOL CUsDlg::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	m_p1.Create(IDD_PAGE1,this);
+	m_p2.Create(IDD_PAGE2,this);
+	m_p3.Create(IDD_PAGE3,this);
+	CRect rect,rt;
+	GetClientRect(rect);
+
+	GetDlgItem(IDOK)->GetWindowRect(rt);//屏幕坐标系
+	ScreenToClient(rt);
+	rect.bottom = rt.top;
+	m_p1.MoveWindow(rect);
+	m_p2.MoveWindow(rect);
+	m_p3.MoveWindow(rect);
+	
+	SetIcon(m_hIcon, TRUE);			// Set big icon
+	SetIcon(m_hIcon, FALSE);		// Set small icon
+	
+	// TODO: Add extra initialization here
+	
+	return TRUE;  // return TRUE  unless you set the focus to a control
+}
+
+// If you add a minimize button to your dialog, you will need the code below
+//  to draw the icon.  For MFC applications using the document/view model,
+//  this is automatically done for you by the framework.
+
+void CUsDlg::OnPaint() 
+{
+	CPaintDC dc(this); // device context for painting
+	CWnd* ps[] = {&m_p1,&m_p2,&m_p3};
+	ps[m_nSel] ->SetFocus();
+
+}
+
+// The system calls this to obtain the cursor to display while the user drags
+//  the minimized window.
+HCURSOR CUsDlg::OnQueryDragIcon()
+{
+	return (HCURSOR) m_hIcon;
+}
+
+void CUsDlg::OnFinish() 
+{
+	m_p1.UpdateData();
+	m_p2.UpdateData();
+	m_p3.UpdateData();
+	EndDialog(IDC_FINISH);
+}
+
+void CUsDlg::OnOK() 
+{//下一步
+	++m_nSel;
+	SelectPage();
+}
+
+void CUsDlg::OnBack() 
+{
+	--m_nSel;
+	SelectPage();
+}
+
+void CUsDlg::SelectPage()
+{
+	CWnd* ps[] = {&m_p1,&m_p2,&m_p3};
+	int i = 0;
+	while(i<sizeof(ps)/sizeof(ps[0]))
+		ps[i++] ->ShowWindow(i== m_nSel?SW_SHOW:SW_HIDE);
+	GetDlgItem(IDOK) ->EnableWindow(m_nSel != 2);
+	GetDlgItem(IDC_BACK) ->EnableWindow(m_nSel);
+}
 
 CPage1::CPage1(CWnd* pParent /*=NULL*/)
 	: CDialog(CPage1::IDD, pParent)
