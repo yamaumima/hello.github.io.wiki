@@ -1,4 +1,4 @@
-
+```cpp
 BOOL CDcDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
