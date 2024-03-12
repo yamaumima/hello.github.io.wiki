@@ -116,3 +116,84 @@ void CAnDlg::OnTimer(UINT nIDEvent)
 void CAnDlg::OnNcPaint() 
 {
 }
+
+#ifndef __MEM_DC__H__
+#define __MEM_DC__H__
+//防止重复编译
+class CMemDC : public CDC
+{
+	CSize m_size;
+public:
+	~CMemDC()
+	{
+		DeleteDC();
+	}
+	CMemDC()
+	{
+		m_size.cx = m_size.cy=0;
+	}
+	CMemDC(UINT nBitmap,CDC* pDC=NULL)
+	{
+		LoadBitmap(nBitmap,pDC);
+	}
+	CMemDC(LPCSTR szFile,CDC* pDC=NULL)
+	{
+		LoadBitmap(szFile,pDC);
+	}
+	CMemDC(int cx,int cy,CDC* pDC=NULL)
+	{
+		Create(cx,cy,pDC);
+	}
+	BOOL DeleteDC()
+	{
+		if(!GetSafeHdc())
+			return FALSE;
+		CBitmap* pBitmap = GetCurrentBitmap();
+		if(pBitmap)
+			pBitmap ->DeleteObject();
+		return CDC::DeleteDC();
+	}
+	int GetWidth(){return m_size.cx;}
+	int GetHeight(){return m_size.cy;}
+	BOOL Create(int cx,int cy,CDC* pDC=NULL)
+	{//创建空白位图
+		CBitmap bmp;
+		if(!bmp.CreateCompatibleBitmap(pDC,cx,cy))
+			return FALSE;
+		m_size.cx = cx;
+		m_size.cy = cy;
+		CreateCompatibleDC(pDC);
+		SelectObject(&bmp);
+
+		return TRUE;
+	}
+	BOOL LoadBitmap(UINT nBitmap,CDC* pDC=NULL)
+	{//进程内位图资源加载
+		CBitmap bmp;
+		if(!bmp.LoadBitmap(nBitmap))
+			return FALSE;
+		BITMAP bm;
+		bmp.GetBitmap(&bm);
+		m_size.cx = bm.bmWidth;
+		m_size.cy = bm.bmHeight;
+		CreateCompatibleDC(pDC);
+		SelectObject(&bmp);	
+		return TRUE;
+	}
+	BOOL LoadBitmap(LPCSTR szFile,CDC* pDC=NULL)
+	{//进程外位图图片文件加载
+		HBITMAP hBitmap = (HBITMAP)LoadImage(NULL,szFile,IMAGE_BITMAP,
+			0,0,LR_LOADFROMFILE);
+		if(!hBitmap)
+			return FALSE;
+		BITMAP bm;
+		GetObject(hBitmap,sizeof(bm),&bm);
+		m_size.cx = bm.bmWidth;
+		m_size.cy = bm.bmHeight;
+		CreateCompatibleDC(pDC);
+		SelectObject(hBitmap);	
+		return TRUE;
+	}
+};
+
+#endif
