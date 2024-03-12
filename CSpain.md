@@ -1,4 +1,4 @@
-
+```cpp
 BOOL CSpDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
