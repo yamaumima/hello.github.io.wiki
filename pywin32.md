@@ -1,3 +1,4 @@
+```py
 import win32con,win32gui
 class MyWindow():
     def __init__(self):
